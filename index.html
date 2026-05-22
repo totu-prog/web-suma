@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>SUMA S.r.l. | Legname e Materiali per l'Edilizia dal 1976</title>
+<meta name="description" content="SUMA di Biancuzzi & Pavan S.r.l. — Commercio all'ingrosso di legname, compensati, pressati e materiali per l'edilizia. Dal 1976 a Manzano (UD), Friuli-Venezia Giulia." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --color-primary:#2B6440;
+    --color-primary-dark:#1F4A2E;
+    --color-primary-soft:#EAF1EC;
+    --color-accent:#B8864A;
+    --color-accent-dark:#8F6534;
+    --color-dark:#1A1410;
+    --color-text:#2A2520;
+    --color-muted:#6B5F52;
+    --color-cream:#F8F4EC;
+    --color-bg:#FDFBF7;
+    --color-border:#E8DFD0;
+    --shadow-sm:0 2px 10px rgba(26,20,16,.06);
+    --shadow-md:0 8px 30px rgba(26,20,16,.10);
+    --shadow-lg:0 20px 50px rgba(26,20,16,.15);
+    --container:1200px;
+    --radius:14px;
+    --transition:all .35s cubic-bezier(.2,.7,.2,1);
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Manrope',system-ui,sans-serif;color:var(--color-text);background:var(--color-bg);line-height:1.65;font-weight:400;-webkit-font-smoothing:antialiased}
+  h1,h2,h3,h4{font-family:'Playfair Display',Georgia,serif;font-weight:700;color:var(--color-dark);letter-spacing:-.01em;line-height:1.15}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .container{max-width:var(--container);margin:0 auto;padding:0 24px}
+
+  /* HEADER */
+  .site-header{position:fixed;top:0;left:0;right:0;z-index:100;transition:var(--transition);background:transparent}
+  .site-header::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,12,8,.55),rgba(15,12,8,0));z-index:-1;transition:opacity .35s ease;pointer-events:none}
+  .site-header.scrolled::before{opacity:0}
+  .site-header:not(.scrolled) .nav-link,.site-header:not(.scrolled) .brand-name,.site-header:not(.scrolled) .brand-tag{text-shadow:0 1px 8px rgba(0,0,0,.65)}
+  .site-header.scrolled{background:rgba(253,251,247,.96);backdrop-filter:blur(12px);box-shadow:var(--shadow-sm)}
+  .site-header.scrolled .nav-link,.site-header.scrolled .brand-name,.site-header.scrolled .brand-tag{color:var(--color-text)}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand-logo{height:48px;display:flex;align-items:center}
+  .brand-logo img{height:100%;width:auto;object-fit:contain;display:block;filter:drop-shadow(0 2px 6px rgba(0,0,0,.25))}
+  .brand-name{font-family:'Playfair Display',serif;font-weight:700;font-size:1.25rem;color:#fff;line-height:1;transition:var(--transition)}
+  .brand-tag{font-size:.7rem;color:rgba(255,255,255,.75);letter-spacing:.04em;text-transform:uppercase;transition:var(--transition)}
+  .nav-menu{display:flex;align-items:center;gap:4px}
+  .nav-link{padding:10px 16px;font-size:.92rem;font-weight:500;color:rgba(255,255,255,.9);border-radius:8px;transition:var(--transition)}
+  .nav-link:hover{background:rgba(255,255,255,.1)}
+  .site-header.scrolled .nav-link:hover{background:var(--color-primary-soft);color:var(--color-primary-dark)}
+  .nav-link.active{color:var(--color-accent)}
+  .btn-call{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;background:var(--color-primary);color:#fff!important;border-radius:10px;font-weight:600;font-size:.9rem;transition:var(--transition);box-shadow:0 4px 14px rgba(43,100,64,.3)}
+  .btn-call:hover{background:var(--color-primary-dark);transform:translateY(-1px)}
+  .nav-toggle{display:none;background:none;border:none;color:#fff;cursor:pointer;padding:8px}
+  .site-header.scrolled .nav-toggle{color:var(--color-dark)}
+
+  /* HERO */
+  .hero{position:relative;color:#fff}
+  .scroll-video-hero{height:250vh}
+  .scroll-video-sticky{position:sticky;top:0;height:100vh;width:100%;overflow:hidden;display:flex;align-items:center}
+  .hero-media{position:absolute;inset:0;z-index:0}
+  .hero-media video,.hero-media img{width:100%;height:100%;object-fit:cover}
+  .hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,20,16,.55) 0%,rgba(26,20,16,.45) 50%,rgba(26,20,16,.75) 100%)}
+  .hero-inner{position:relative;z-index:2;padding:140px 0 100px;width:100%}
+  .hero-eyebrow{display:inline-flex;align-items:center;gap:10px;padding:8px 18px;background:rgba(255,255,255,.12);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.18);border-radius:100px;font-size:.82rem;font-weight:500;letter-spacing:.05em;text-transform:uppercase;margin-bottom:24px}
+  .hero-eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--color-accent);box-shadow:0 0 12px var(--color-accent)}
+  .hero h1{font-size:clamp(2.4rem,5.4vw,4.2rem);color:#fff;margin-bottom:24px;max-width:840px}
+  .hero h1 em{font-style:italic;color:var(--color-accent);font-weight:600}
+  .hero p.lead{font-size:clamp(1rem,1.4vw,1.2rem);max-width:620px;color:rgba(255,255,255,.85);margin-bottom:38px;line-height:1.7;font-weight:300}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:14px}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:16px 28px;border-radius:10px;font-weight:600;font-size:.95rem;border:none;cursor:pointer;transition:var(--transition);font-family:inherit}
+  .btn-primary{background:var(--color-accent);color:#fff;box-shadow:0 8px 24px rgba(184,134,74,.35)}
+  .btn-primary:hover{background:var(--color-accent-dark);transform:translateY(-2px);box-shadow:0 12px 30px rgba(184,134,74,.45)}
+  .btn-ghost{background:rgba(255,255,255,.12);color:#fff;backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.25)}
+  .btn-ghost:hover{background:rgba(255,255,255,.2)}
+  .btn-outline{background:transparent;color:var(--color-primary);border:2px solid var(--color-primary)}
+  .btn-outline:hover{background:var(--color-primary);color:#fff}
+  .hero-scroll{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);z-index:2;color:rgba(255,255,255,.6);font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:10px}
+  .hero-scroll::after{content:"";width:1px;height:40px;background:linear-gradient(180deg,rgba(255,255,255,.6),transparent);animation:scroll-line 2s ease-in-out infinite}
+  @keyframes scroll-line{0%,100%{opacity:.3}50%{opacity:1}}
+  .scroll-progress-bar{position:absolute;bottom:0;left:0;width:100%;height:4px;background:rgba(255,255,255,.15);z-index:3}
+  .scroll-progress-fill{height:100%;width:0;background:var(--color-accent);transition:width .05s linear}
+  @media (max-width:768px){.scroll-video-hero{height:100vh}.scroll-video-sticky{position:relative}}
+  @media (prefers-reduced-motion:reduce){.scroll-video-hero{height:100vh}.scroll-video-sticky{position:relative}}
+
+  /* STATS BAND */
+  .stats{background:var(--color-primary);color:#fff;padding:54px 0}
+  .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;text-align:center}
+  .stat-num{font-family:'Playfair Display',serif;font-size:clamp(2rem,3.4vw,2.8rem);font-weight:700;color:#fff;line-height:1}
+  .stat-num .accent{color:var(--color-accent)}
+  .stat-lbl{font-size:.85rem;color:rgba(255,255,255,.75);margin-top:8px;letter-spacing:.04em;text-transform:uppercase}
+
+  /* SECTIONS */
+  section{padding:100px 0}
+  .section-eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 16px;background:var(--color-primary-soft);color:var(--color-primary-dark);border-radius:100px;font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:18px}
+  .section-eyebrow .bar{width:18px;height:2px;background:var(--color-primary);border-radius:2px}
+  h2.section-title{font-size:clamp(2rem,3.6vw,2.9rem);margin-bottom:20px;max-width:780px}
+  h2.section-title em{font-style:italic;color:var(--color-accent);font-weight:600}
+  .section-lead{font-size:1.08rem;color:var(--color-muted);max-width:680px;line-height:1.7}
+  .section-head{margin-bottom:60px}
+  .section-head.center{text-align:center;margin-left:auto;margin-right:auto}
+  .section-head.center h2.section-title,.section-head.center .section-lead{margin-left:auto;margin-right:auto}
+
+  /* WHY US */
+  .why{background:var(--color-cream)}
+  .why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+  .why-card{background:#fff;border:1px solid var(--color-border);border-radius:var(--radius);padding:34px 28px;transition:var(--transition);position:relative;overflow:hidden}
+  .why-card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--color-primary),var(--color-accent));transform:scaleX(0);transform-origin:left;transition:transform .4s ease}
+  .why-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-md);border-color:transparent}
+  .why-card:hover::before{transform:scaleX(1)}
+  .why-icon{width:54px;height:54px;border-radius:12px;background:var(--color-primary-soft);color:var(--color-primary);display:flex;align-items:center;justify-content:center;margin-bottom:20px}
+  .why-num{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;color:var(--color-primary);margin-bottom:6px}
+  .why-card h3{font-size:1.15rem;margin-bottom:10px}
+  .why-card p{font-size:.93rem;color:var(--color-muted);line-height:1.65}
+
+  /* SERVICES */
+  .services-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+  .service{background:#fff;border-radius:var(--radius);overflow:hidden;border:1px solid var(--color-border);transition:var(--transition);display:flex;flex-direction:column}
+  .service:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+  .service-img{aspect-ratio:16/9;background:#1a1410 center/cover no-repeat;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:24px;color:#fff;transition:transform .6s ease}
+  .service:hover .service-img{transform:scale(1.02)}
+  .service-img::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(15,12,8,.78))}
+  .service-num{position:relative;z-index:1;font-family:'Playfair Display',serif;font-size:3.4rem;font-weight:700;color:#fff;line-height:1;text-shadow:0 4px 18px rgba(0,0,0,.7)}
+  .service-body{padding:28px;flex:1;display:flex;flex-direction:column}
+  .service h3{font-size:1.35rem;margin-bottom:10px}
+  .service p{color:var(--color-muted);font-size:.95rem;margin-bottom:18px;flex:1}
+  .service-link{color:var(--color-primary);font-weight:600;font-size:.9rem;display:inline-flex;align-items:center;gap:6px;align-self:flex-start}
+  .service-link::after{content:"→";transition:transform .3s ease}
+  .service-link:hover::after{transform:translateX(4px)}
+
+  /* PRODUCTS STRIP */
+  .products{background:var(--color-cream)}
+  .prod-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .prod-card{background:#fff;padding:24px;border-radius:12px;border:1px solid var(--color-border);transition:var(--transition)}
+  .prod-card:hover{border-color:var(--color-primary);transform:translateY(-3px)}
+  .prod-icon{width:42px;height:42px;border-radius:10px;background:var(--color-primary-soft);color:var(--color-primary);display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+  .prod-card h4{font-family:'Manrope',sans-serif;font-size:.98rem;font-weight:600;color:var(--color-dark);margin-bottom:4px}
+  .prod-card p{font-size:.82rem;color:var(--color-muted)}
+
+  /* TESTIMONI / CONFIANZA */
+  .confidence{background:var(--color-dark);color:#fff;position:relative;overflow:hidden}
+  .confidence::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 20%,rgba(43,100,64,.25),transparent 50%),radial-gradient(circle at 80% 80%,rgba(184,134,74,.18),transparent 50%)}
+  .confidence .container{position:relative;z-index:1}
+  .confidence h2{color:#fff}
+  .confidence .section-eyebrow{background:rgba(255,255,255,.1);color:#fff}
+  .confidence .section-lead{color:rgba(255,255,255,.7)}
+  .credentials{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:50px}
+  .credential{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);padding:28px;border-radius:12px;backdrop-filter:blur(6px)}
+  .credential .lbl{font-size:.78rem;color:rgba(255,255,255,.55);text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px}
+  .credential .val{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:600;color:#fff}
+  .credential .val small{font-family:'Manrope',sans-serif;font-size:.85rem;font-weight:400;color:rgba(255,255,255,.65);display:block;margin-top:4px}
+
+  /* CTA FINAL */
+  .cta-final{background:linear-gradient(135deg,var(--color-primary) 0%,var(--color-primary-dark) 100%);color:#fff;text-align:center;position:relative;overflow:hidden}
+  .cta-final::before{content:"";position:absolute;inset:0;background:url('assets/hero-poster.jpg') center/cover;opacity:.12;mix-blend-mode:overlay}
+  .cta-final .container{position:relative;z-index:1}
+  .cta-final h2{color:#fff;font-size:clamp(2rem,3.6vw,2.8rem);margin-bottom:18px}
+  .cta-final p{color:rgba(255,255,255,.85);font-size:1.1rem;max-width:580px;margin:0 auto 32px}
+  .cta-final .hero-cta{justify-content:center}
+  .cta-final .btn-ghost{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.3)}
+
+  /* FOOTER */
+  .footer{background:#14100C;color:rgba(255,255,255,.7);padding:70px 0 30px;font-size:.92rem}
+  .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1.3fr;gap:50px;margin-bottom:50px}
+  .footer-brand{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+  .footer-brand .brand-logo{height:48px;background:#fff;padding:5px 8px;border-radius:6px}
+  .footer-brand .brand-name{color:#fff}
+  .footer-brand .brand-tag{color:rgba(255,255,255,.5)}
+  .footer p{line-height:1.7;margin-bottom:14px}
+  .footer h5{font-family:'Playfair Display',serif;color:#fff;font-size:1.05rem;margin-bottom:18px;font-weight:600}
+  .footer-links{list-style:none;display:flex;flex-direction:column;gap:10px}
+  .footer-links a{color:rgba(255,255,255,.65);transition:var(--transition);font-size:.92rem}
+  .footer-links a:hover{color:var(--color-accent);padding-left:4px}
+  .footer-contact{display:flex;flex-direction:column;gap:14px}
+  .footer-contact .row{display:flex;gap:12px;align-items:flex-start;color:rgba(255,255,255,.65);font-size:.9rem}
+  .footer-contact .row svg{flex-shrink:0;margin-top:2px;color:var(--color-accent)}
+  .footer-contact a:hover{color:var(--color-accent)}
+  .footer-bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:24px;display:flex;justify-content:space-between;align-items:center;gap:20px;font-size:.8rem;color:rgba(255,255,255,.4);flex-wrap:wrap}
+
+  /* RESPONSIVE */
+  @media (max-width:1024px){
+    .why-grid,.prod-grid{grid-template-columns:repeat(2,1fr)}
+    .footer-grid{grid-template-columns:1fr 1fr;gap:36px}
+  }
+  @media (max-width:768px){
+    .nav-menu{position:fixed;top:74px;left:0;right:0;background:rgba(253,251,247,.98);backdrop-filter:blur(14px);flex-direction:column;align-items:stretch;padding:16px;gap:4px;box-shadow:var(--shadow-md);transform:translateY(-120%);transition:transform .35s ease}
+    .nav-menu.open{transform:translateY(0)}
+    .nav-menu .nav-link{color:var(--color-text);padding:14px 16px}
+    .nav-toggle{display:block}
+    .stats-grid{grid-template-columns:repeat(2,1fr);gap:24px}
+    .services-grid,.credentials{grid-template-columns:1fr}
+    section{padding:70px 0}
+    .footer-grid{grid-template-columns:1fr}
+    .footer-bottom{justify-content:center;text-align:center}
+    .hero-inner{padding:120px 0 80px}
+  }
+  @media (max-width:480px){
+    .why-grid,.prod-grid{grid-template-columns:1fr}
+    .brand-tag{display:none}
+  }
+
+  /* Reveal animation */
+  .reveal{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease}
+  .reveal.in{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header" id="header">
+  <div class="container">
+    <nav class="nav">
+      <a href="index.html" class="brand">
+        <div class="brand-logo"><img src="assets/logo.png" alt="Logo SUMA"></div>
+        <div>
+          <div class="brand-name">SUMA S.r.l.</div>
+          <div class="brand-tag">Legname &amp; Edilizia · dal 1976</div>
+        </div>
+      </a>
+      <div class="nav-menu" id="navMenu">
+        <a href="index.html" class="nav-link active">Home</a>
+        <a href="servicios.html" class="nav-link">Servizi</a>
+        <a href="nosotros.html" class="nav-link">Chi Siamo</a>
+        <a href="contacto.html" class="nav-link">Contatti</a>
+        <a href="tel:0432754157" class="btn-call">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          0432 754157
+        </a>
+      </div>
+      <button class="nav-toggle" id="navToggle" aria-label="Menu">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<!-- SCROLL-VIDEO-SECTION -->
+<section class="hero scroll-video-hero" id="scroll-hero">
+  <div class="scroll-video-sticky">
+    <div class="hero-media">
+      <video id="heroVideo" src="assets/hero.mp4" poster="assets/hero-poster.jpg" playsinline muted preload="auto"></video>
+    </div>
+    <div class="container hero-inner">
+      <div class="hero-eyebrow"><span class="dot"></span>Dal 1976 · Quasi 50 anni di esperienza</div>
+      <h1>Il Vostro Partner di Fiducia per il <em>Legname</em> e l'Edilizia.</h1>
+      <p class="lead">Commercio all'ingrosso di legname pregiato, compensati, pressati e materiali per l'edilizia. Qualità, esperienza e servizio nel cuore del Friuli-Venezia Giulia.</p>
+      <div class="hero-cta">
+        <a href="contacto.html" class="btn btn-primary">
+          Richiedi un preventivo
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+        <a href="tel:0432754157" class="btn btn-ghost">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Chiamaci ora
+        </a>
+      </div>
+    </div>
+    <div class="hero-scroll">Scopri</div>
+    <div class="scroll-progress-bar"><div class="scroll-progress-fill" id="progressFill"></div></div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats" style="padding:54px 0">
+  <div class="container">
+    <div class="stats-grid">
+      <div><div class="stat-num">1976</div><div class="stat-lbl">Anno di fondazione</div></div>
+      <div><div class="stat-num"><span class="accent">48+</span></div><div class="stat-lbl">Anni di esperienza</div></div>
+      <div><div class="stat-num">1000<span class="accent">+</span></div><div class="stat-lbl">Clienti soddisfatti</div></div>
+      <div><div class="stat-num">FVG</div><div class="stat-lbl">Copertura regionale</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why">
+  <div class="container">
+    <div class="section-head center">
+      <span class="section-eyebrow"><span class="bar"></span>Perché sceglierci</span>
+      <h2 class="section-title">I vantaggi di scegliere <em>SUMA</em></h2>
+      <p class="section-lead">Affidabilità, competenza e qualità: ecco perché centinaia di professionisti si affidano a noi da quasi mezzo secolo.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/></svg></div>
+        <div class="why-num">Dal 1976</div>
+        <h3>Quasi 50 anni di esperienza</h3>
+        <p>Operiamo nel settore del legname con professionalità e passione. Un'esperienza che si trasmette in ogni fornitura.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg></div>
+        <div class="why-num">100%</div>
+        <h3>Qualità garantita</h3>
+        <p>Selezioniamo solo legname e materiali di prima qualità, garantendo ai nostri clienti prodotti eccellenti e affidabili.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <div class="why-num">Esperti</div>
+        <h3>Consulenza professionale</h3>
+        <p>Il nostro team di esperti è a disposizione per guidarvi nella scelta dei materiali più adatti al vostro progetto.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg></div>
+        <div class="why-num">FVG</div>
+        <h3>Consegna rapida</h3>
+        <p>Servizio di consegna efficiente in tutto il Friuli-Venezia Giulia e nelle regioni limitrofe. Puntualità garantita.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="servizi">
+  <div class="container">
+    <div class="section-head center">
+      <span class="section-eyebrow"><span class="bar"></span>I nostri servizi</span>
+      <h2 class="section-title">Soluzioni complete per il <em>vostro progetto</em></h2>
+      <p class="section-lead">Dalla fornitura di legname grezzo alla carpenteria su misura: un servizio completo per ogni esigenza del settore edile e artigianale.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service">
+        <div class="service-img" style="background-image:url('assets/service-1.jpg')"><span class="service-num">01</span></div>
+        <div class="service-body">
+          <h3>Commercio Legname</h3>
+          <p>Vendita all'ingrosso di legname pregiato da costruzione e lavorazione. Ampia selezione di essenze nazionali ed internazionali.</p>
+          <a href="servicios.html" class="service-link">Scopri di più</a>
+        </div>
+      </div>
+      <div class="service">
+        <div class="service-img" style="background-image:url('assets/service-2.jpg')"><span class="service-num">02</span></div>
+        <div class="service-body">
+          <h3>Materiali per Edilizia</h3>
+          <p>Fornitura completa di materiali in legno per il settore edile: travi, tavole, pannelli strutturali e molto altro.</p>
+          <a href="servicios.html" class="service-link">Scopri di più</a>
+        </div>
+      </div>
+      <div class="service">
+        <div class="service-img" style="background-image:url('assets/service-3.jpg')"><span class="service-num">03</span></div>
+        <div class="service-body">
+          <h3>Carpenteria in Legno</h3>
+          <p>Produzione e fornitura di carpenteria in legno per l'edilizia, con lavorazioni su misura per ogni esigenza progettuale.</p>
+          <a href="servicios.html" class="service-link">Scopri di più</a>
+        </div>
+      </div>
+      <div class="service">
+        <div class="service-img" style="background-image:url('assets/service-4.jpg')"><span class="service-num">04</span></div>
+        <div class="service-body">
+          <h3>Compensati e Pressati</h3>
+          <p>Commercio di pannelli compensati e legno pressato di alta qualità per falegnameria, arredamento e industria.</p>
+          <a href="servicios.html" class="service-link">Scopri di più</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products">
+  <div class="container">
+    <div class="section-head center">
+      <span class="section-eyebrow"><span class="bar"></span>I nostri prodotti</span>
+      <h2 class="section-title">Materiali di <em>prima qualità</em></h2>
+      <p class="section-lead">Un assortimento vasto e selezionato per soddisfare ogni esigenza professionale.</p>
+    </div>
+    <div class="prod-grid">
+      <div class="prod-card"><div class="prod-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m17 14 3 3.3a1 1 0 0 1-.7 1.7H4.7a1 1 0 0 1-.7-1.7L7 14h-.3a1 1 0 0 1-.7-1.7L9 9h-.2A1 1 0 0 1 8 7.3L12 3l4 4.3a1 1 0 0 1-.8 1.7H15l3 3.3a1 1 0 0 1-.7 1.7H17Z"/><path d="M12 22v-3"/></svg></div><h4>Legname da Costruzione</h4><p>Travi, tavole, listelli</p></div>
+      <div class="prod-card"><div class="prod-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m17 14 3 3.3a1 1 0 0 1-.7 1.7H4.7a1 1 0 0 1-.7-1.7L7 14h-.3a1 1 0 0 1-.7-1.7L9 9h-.2A1 1 0 0 1 8 7.3L12 3l4 4.3a1 1 0 0 1-.8 1.7H15l3 3.3a1 1 0 0 1-.7 1.7H17Z"/><path d="M12 22v-3"/></svg></div><h4>Legname Pregiato</h4><p>Essenze nazionali e importate</p></div>
+      <div class="prod-card"><div class="prod-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg></div><h4>Pannelli Compensati</h4><p>Multistrato e compensato marino</p></div>
+      <div class="prod-card"><div class="prod-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg></div><h4>Legno Pressato</h4><p>MDF, truciolare, OSB</p></div>
+      <div class="prod-card"><div class="prod-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18M3 7h18M3 17h18"/></svg></div><h4>Perlinato</h4><p>Per rivestimenti e decori</p></div>
+      <div class="prod-card"><div class="prod-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/></svg></div><h4>Tavole Piallate</h4><p>Pronte all'uso</p></div>
+      <div class="prod-card"><div class="prod-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 12-8.373 8.373a1 1 0 1 1-3-3L12 9"/><path d="m18 15 4-4"/><path d="m21.5 11.5-1.914-1.914A2 2 0 0 1 19 8.172V7l-2.26-2.26a6 6 0 0 0-4.202-1.756L9 2.96l.92.82A6.18 6.18 0 0 1 12 8.4V10l2 2h1.172a2 2 0 0 1 1.414.586L18.5 14.5"/></svg></div><h4>Legno per Carpenteria</h4><p>Strutture e coperture</p></div>
+      <div class="prod-card"><div class="prod-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 8.35V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.35A2 2 0 0 1 3.26 6.5l8-3.2a2 2 0 0 1 1.48 0l8 3.2A2 2 0 0 1 22 8.35Z"/><path d="M6 18h12M6 14h12"/></svg></div><h4>Semilavorati</h4><p>Per falegnameria e industria</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONFIDENCE -->
+<section class="confidence">
+  <div class="container">
+    <div class="section-head center">
+      <span class="section-eyebrow"><span class="bar"></span>La nostra solidità</span>
+      <h2 class="section-title">Un'azienda <em>solida e radicata</em> nel territorio</h2>
+      <p class="section-lead">SUMA di Biancuzzi &amp; Pavan S.r.l. è da quasi mezzo secolo un punto di riferimento per imprese edili, artigiani, falegnami e professionisti del settore.</p>
+    </div>
+    <div class="credentials">
+      <div class="credential"><div class="lbl">Capitale Sociale</div><div class="val">€ 1.695.000<small>Solidità patrimoniale comprovata</small></div></div>
+      <div class="credential"><div class="lbl">Partita IVA / C.F.</div><div class="val">00409900305<small>Iscritta REA UD 133723</small></div></div>
+      <div class="credential"><div class="lbl">Codice ATECO</div><div class="val">46.73.1<small>Commercio all'ingrosso di legname</small></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-final">
+  <div class="container">
+    <h2>Hai un progetto in mente?</h2>
+    <p>Contattaci per un preventivo gratuito e senza impegno. Il nostro team è pronto ad aiutarti a trovare i materiali perfetti per il tuo progetto.</p>
+    <div class="hero-cta">
+      <a href="contacto.html" class="btn btn-primary">Richiedi un preventivo</a>
+      <a href="tel:0432754157" class="btn btn-ghost">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        0432 754157
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <div class="brand-logo"><img src="assets/logo.png" alt="Logo SUMA"></div>
+          <div>
+            <div class="brand-name">SUMA S.r.l.</div>
+            <div class="brand-tag">di Biancuzzi &amp; Pavan</div>
+          </div>
+        </div>
+        <p>Commercio all'ingrosso di legname, compensati, pressati e materiali per l'edilizia. Dal 1976 nel cuore del Friuli.</p>
+        <p style="font-size:.78rem;color:rgba(255,255,255,.4);margin-top:18px">P.IVA / C.F. 00409900305<br>REA UD 133723<br>Capitale Sociale € 1.695.000,00</p>
+      </div>
+      <div>
+        <h5>Navigazione</h5>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="servicios.html">Servizi</a></li>
+          <li><a href="nosotros.html">Chi Siamo</a></li>
+          <li><a href="contacto.html">Contatti</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Orari</h5>
+        <ul class="footer-links">
+          <li>Lun — Ven</li>
+          <li style="color:#fff">8:00 — 12:00<br>14:00 — 18:00</li>
+          <li>Sabato: 8:00 — 12:00</li>
+          <li>Domenica: Chiuso</li>
+        </ul>
+      </div>
+      <div>
+        <h5>Contatti</h5>
+        <div class="footer-contact">
+          <div class="row">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>Via Bellini, 2<br>33044 Manzano (UD)</span>
+          </div>
+          <div class="row">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <span><a href="tel:0432754157">0432 754157</a><br><a href="tel:0432754605">0432 754605</a></span>
+          </div>
+          <div class="row">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            <!-- REVISAR: email non estratto dall'originale (offuscato Cloudflare) -->
+            <span><a href="contacto.html">Scrivici via form</a></span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 SUMA di Biancuzzi &amp; Pavan S.r.l. — Tutti i diritti riservati.</span>
+      <span>ATECO 46.73.1 — Commercio all'ingrosso di legname e semilavorati in legno</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const header=document.getElementById('header');
+  const onScroll=()=>{header.classList.toggle('scrolled',window.scrollY>40)};
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  const t=document.getElementById('navToggle'),m=document.getElementById('navMenu');
+  t.addEventListener('click',()=>m.classList.toggle('open'));
+  document.querySelectorAll('.nav-menu a').forEach(a=>a.addEventListener('click',()=>m.classList.remove('open')));
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+  document.querySelectorAll('.why-card,.service,.prod-card,.credential').forEach(el=>{el.classList.add('reveal');io.observe(el)});
+</script>
+
+<script>
+(function(){
+  const video=document.getElementById('heroVideo');
+  const hero=document.getElementById('scroll-hero');
+  const progressFill=document.getElementById('progressFill');
+  if(!video||!hero) return;
+  const isMobile=window.matchMedia('(max-width: 768px)').matches;
+  const prefersReduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(isMobile||prefersReduced){
+    video.autoplay=true;video.loop=true;video.muted=true;video.playsInline=true;
+    video.play().catch(()=>{});
+    return;
+  }
+  video.pause();video.currentTime=0;
+  let isVideoReady=false;
+  video.addEventListener('loadedmetadata',()=>{isVideoReady=true;updateVideo();});
+  video.load();
+  function updateVideo(){
+    if(!isVideoReady||!video.duration) return;
+    const heroRect=hero.getBoundingClientRect();
+    const heroTop=heroRect.top;
+    const heroHeight=hero.offsetHeight;
+    const windowHeight=window.innerHeight;
+    const scrolled=-heroTop;
+    const scrollable=heroHeight-windowHeight;
+    if(scrolled<=0){video.currentTime=0;if(progressFill)progressFill.style.width='0%';return;}
+    if(scrolled>=scrollable){video.currentTime=video.duration;if(progressFill)progressFill.style.width='100%';return;}
+    const progress=scrolled/scrollable;
+    video.currentTime=progress*video.duration;
+    if(progressFill)progressFill.style.width=(progress*100)+'%';
+  }
+  let ticking=false;
+  window.addEventListener('scroll',()=>{
+    if(!ticking){requestAnimationFrame(()=>{updateVideo();ticking=false;});ticking=true;}
+  },{passive:true});
+  window.addEventListener('resize',updateVideo);
+})();
+</script>
+</body>
+</html>
